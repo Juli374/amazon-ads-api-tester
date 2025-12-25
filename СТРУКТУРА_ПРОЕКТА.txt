@@ -1,0 +1,168 @@
+📁 Amazon Ads API Tester - Структура проекта
+================================================
+
+/Users/yuliiparfonov/api_click/
+│
+├── 📄 server.js                    - Основной сервер Express (порт 3004)
+│                                     REST API endpoints для тестирования
+│
+├── 📄 amazonAds.js                 - Модуль работы с Amazon Ads API
+│                                     OAuth авторизация, API методы
+│
+├── 📄 package.json                 - Конфигурация NPM проекта
+├── 📄 package-lock.json            - Зависимости (создается автоматически)
+│
+├── 📁 node_modules/                - Установленные зависимости (109 пакетов)
+│
+├── 📄 .env                         - ⚠️ ВАШИ CREDENTIALS (не коммитить!)
+├── 📄 .env.example                 - Пример .env файла
+├── 📄 .gitignore                   - Игнорируемые файлы для git
+│
+├── 📄 README.md                    - Полная документация (EN)
+├── 📄 QUICK_START.md               - Быстрый старт (EN)
+├── 📄 ИНСТРУКЦИЯ.md                - Полная инструкция (RU) ⭐ ЧИТАТЬ!
+├── 📄 СТРУКТУРА_ПРОЕКТА.txt        - Этот файл
+│
+└── 📄 test-commands.sh             - Скрипт с готовыми curl командами
+
+
+🔑 ВАЖНЫЕ ФАЙЛЫ ДЛЯ НАЧАЛА РАБОТЫ:
+==================================
+
+1. ИНСТРУКЦИЯ.md          - НАЧНИТЕ ОТСЮДА! Пошаговая инструкция на русском
+2. .env                   - Заполните ваши CLIENT_ID и CLIENT_SECRET
+3. server.js              - Запустите: npm start
+
+
+📋 ENDPOINTS СЕРВЕРА:
+====================
+
+Авторизация:
+-----------
+GET  /auth/start          - Получить URL для авторизации
+GET  /callback            - OAuth callback (используется браузером)
+POST /auth/exchange       - Обменять code на токены
+POST /auth/refresh        - Обновить access token
+
+API запросы:
+-----------
+GET  /profiles            - Получить все профили
+GET  /profile/:id         - Получить конкретный профиль
+GET  /campaigns           - Получить кампании
+GET  /adgroups            - Получить ad groups
+GET  /keywords            - Получить keywords
+GET  /productads          - Получить product ads
+GET  /portfolios          - Получить portfolios
+
+Служебные:
+----------
+GET  /                    - Главная страница с инструкциями
+GET  /status              - Проверить статус приложения
+
+
+🛠️ БЫСТРЫЙ СТАРТ:
+=================
+
+1. Установите зависимости:
+   npm install               ✅ УЖЕ УСТАНОВЛЕНО!
+
+2. Заполните .env:
+   - CLIENT_ID
+   - CLIENT_SECRET
+
+3. Запустите сервер:
+   npm start
+
+4. Откройте:
+   http://localhost:3004
+
+
+📚 МЕТОДЫ В amazonAds.js:
+=========================
+
+OAuth:
+- getAuthorizationUrl()          - Генерация URL для авторизации
+- exchangeAuthorizationCode()    - Обмен code на tokens
+- refreshAccessToken()           - Обновление access token
+
+API:
+- getProfiles()                  - Список профилей
+- getProfile(id)                 - Конкретный профиль
+- getCampaigns()                 - Список кампаний
+- getAdGroups()                  - Список ad groups
+- getKeywords()                  - Список keywords
+- getProductAds()                - Список product ads
+- getPortfolios()                - Список portfolios
+- createCampaign(data)           - Создать кампанию
+- updateCampaign(data)           - Обновить кампанию
+- getCampaignsReport(data)       - Запросить отчет
+- getReportStatus(id)            - Статус отчета
+- downloadReport(id)             - Скачать отчет
+
+
+🔐 ПРОЦЕСС АВТОРИЗАЦИИ:
+======================
+
+1. GET /auth/start                → получить URL
+2. Открыть URL в браузере         → войти в Amazon
+3. Скопировать code               → добавить в .env
+4. POST /auth/exchange            → получить токены
+5. Добавить токены в .env         → готово!
+6. GET /profiles                  → получить PROFILE_ID
+7. Добавить PROFILE_ID в .env     → можно работать с API!
+
+
+⚙️ ПЕРЕМЕННЫЕ В .env:
+====================
+
+CLIENT_ID          - из Login with Amazon Security Profile
+CLIENT_SECRET      - из Login with Amazon Security Profile
+REDIRECT_URI       - http://localhost:3004/callback
+AUTHORIZATION_CODE - получите через /auth/start → браузер
+ACCESS_TOKEN       - получите через /auth/exchange
+REFRESH_TOKEN      - получите через /auth/exchange
+PROFILE_ID         - получите через /profiles
+REGION             - NA (USA/Canada), EU (Europe), FE (Asia)
+PORT               - 3004
+
+
+📦 ЗАВИСИМОСТИ:
+===============
+
+Production:
+- express          - Web framework
+- axios            - HTTP client для API запросов
+- dotenv           - Загрузка переменных из .env
+- qs               - Query string parser
+
+Development:
+- nodemon          - Автоперезагрузка при изменениях
+
+
+🎯 СЛЕДУЮЩИЕ ШАГИ:
+==================
+
+1. Прочитайте ИНСТРУКЦИЯ.md
+2. Настройте credentials в .env
+3. Запустите npm start
+4. Протестируйте все endpoints
+5. Интегрируйте в ваше приложение
+
+
+🔗 ПОЛЕЗНЫЕ ССЫЛКИ:
+===================
+
+Amazon Ads API:
+https://advertising.amazon.com/API/docs/en-us
+
+Login with Amazon:
+https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html
+
+Регистрация на Amazon Ads API:
+https://advertising.amazon.com/API
+
+
+============================================
+Готово к использованию! 🚀
+Откройте ИНСТРУКЦИЯ.md для начала работы
+============================================
